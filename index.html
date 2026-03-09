@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA | Modern Apparel</title>
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --bg-color: #f4f4f0;
+            --text-color: #1a1a1a;
+            --accent-color: #d4a373;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Helvetica Neue', sans-serif;
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { width: 100%; display: block; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 4rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            mix-blend-mode: difference;
+            color: white; /* Inverted by mix-blend-mode */
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: white;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cart-icon {
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            filter: grayscale(20%);
+            z-index: -1;
+            /* Placeholder image from Unsplash */
+            background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            animation: slowZoom 20s infinite alternate;
+        }
+
+        @keyframes slowZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            mix-blend-mode: difference;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: 8vw;
+            line-height: 0.9;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s forwards 0.8s;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: bounce 2s infinite;
+        }
+
+        /* --- COLLECTION SECTION --- */
+        .collection {
+            padding: 8rem 4rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .product-card {
+            cursor: pointer;
+            group: 1;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            position: relative;
+            background-color: #e0e0e0;
+        }
+
+        .image-container img {
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .image-container img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* --- FEATURED BANNER --- */
+        .banner {
+            height: 80vh;
+            background-color: #1a1a1a;
+            color: #f4f4f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner-text {
+            z-index: 2;
+        }
+
+        .banner h2 {
+            font-family: var(--font-display);
+            font-size: 5vw;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            border: 1px solid #f4f4f0;
+            color: #f4f4f0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            margin-top: 2rem;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: #f4f4f0;
+            color: #1a1a1a;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+            color: #666;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li:hover {
+            color: #000;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateX(-50%) translateY(0);}
+            40% {transform: translateX(-50%) translateY(-10px);}
+            60% {transform: translateX(-50%) translateY(-5px);}
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 15vw; }
+            nav { padding: 1.5rem; }
+            .nav-links { display: none; } /* Simplified for demo */
+            .collection { padding: 4rem 1.5rem; }
+            footer { flex-direction: column; gap: 2rem; }
+        }
+    </style>
+    <!-- Importing Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">AURA.</div>
+        <div class="nav-links">
+            <a href="#">New Arrivals</a>
+            <a href="#">Collection</a>
+            <a href="#">Editorial</a>
+            <a href="#">About</a>
+        </div>
+        <div class="cart-icon">CART (0)</div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <p>Spring / Summer 2024</p>
+            <h1>Essential<br>Elegance</h1>
+        </div>
+        <div class="scroll-indicator">Scroll to Explore</div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section class="collection">
+        <div class="section-header">
+            <h2 class="section-title">The Edit</h2>
+            <p>Curated pieces for the modern silhouette.</p>
+        </div>
+
+        <div class="grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000&auto=format&fit=crop" alt="Silk Dress">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <div class="product-name">The Silk Slip</div>
+                        <div class="product-price">$120.00</div>
+                    </div>
+                    <button class="btn" style="margin-top:0; padding: 0.5rem 1rem; font-size: 0.7rem;">Add</button>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1532453288672-3a27e9be9efd?q=80&w=1000&auto=format&fit=crop" alt="Linen Blazer">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <div class="product-name">Oversized Linen</div>
+                        <div class="product-price">$245.00</div>
+                    </div>
+                    <button class="btn" style="margin-top:0; padding: 0.5rem 1rem; font-size: 0.7rem;">Add</button>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=1000&auto=format&fit=crop" alt="White Tee">
+                </div>
+                <div class="product-info">
+                    <div>
+                        <div class="product-name">Heavyweight Cotton</div>
+                        <div class="product-price">$45.00</div>
+                    </div>
+                    <button class="btn" style="margin-top:0; padding: 0.5rem 1rem; font-size: 0.7rem;">Add</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BANNER -->
+    <section class="banner">
+        <div class="banner-text">
+            <h2>Timeless Style</h2>
+            <p>Designed to last beyond the season.</p>
+            <a href="#" class="btn">View Lookbook</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-col">
+            <h4>Customer Care</h4>
+            <ul>
+                <li>Shipping & Returns</li>
+                <li>Size Guide</li>
+                <li>FAQ</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Social</h4>
+            <ul>
+                <li>Instagram</li>
+                <li>Pinterest</li>
+                <li>TikTok</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Newsletter</h4>
+            <p>Subscribe for exclusive drops.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Interaction: Add to Cart Counter
+        const addButtons = document.querySelectorAll('.btn');
+        const cartCount = document.querySelector('.cart-icon');
+        let count = 0;
+
+        addButtons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault(); // Prevent default link behavior
+                count++;
+                cartCount.textContent = `CART (${count})`;
+                
+                // Visual feedback
+                const originalText = btn.textContent;
+                btn.textContent = "ADDED";
+                btn.style.backgroundColor = "#1a1a1a";
+                btn.style.color = "white";
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.backgroundColor = "";
+                    btn.style.color = "";
+                }, 1000);
+            });
+        });
+
+        // Smooth Scroll for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
